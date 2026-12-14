@@ -1,0 +1,36 @@
+name: Lean bookkeeping check
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Lean/**'
+      - 'lean-toolchain'
+      - '.github/workflows/lean.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(sed 's|^leanprover/lean4:||' lean-toolchain)"
+          curl --fail --silent --show-error --location --retry 2 \
+            "https://github.com/leanprover/lean4/releases/download/$version/lean-${version#v}-linux.tar.zst" \
+            --output "$RUNNER_TEMP/lean.tar.zst"
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" --strip-components=1 -C "$RUNNER_TEMP/lean"
+          printf '%s\n' "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit the certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean -DwarningAsError=true Lean/Bookkeeping.lean | tee "$RUNNER_TEMP/lean-audit.txt"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/lean-audit.txt"; then exit 1; fi
