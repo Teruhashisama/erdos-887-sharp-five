@@ -44,10 +44,10 @@ theorem exactOrderOfX
     (hDiff : min (2 * ox) oN ≤ -2 * p) :
     ox = -p := by
   by_cases h : 2 * ox ≤ oN
-  · rw [min_eq_left h] at hDiff
+  · rw [Int.min_eq_left h] at hDiff
     omega
   · have h' : oN ≤ 2 * ox := by omega
-    rw [min_eq_right h'] at hDiff
+    rw [Int.min_eq_right h'] at hDiff
     omega
 
 /-- At most one root can have a pole at a fixed boundary. The lower
@@ -64,10 +64,10 @@ theorem atMostOnePole
   · omega
   · have hxEq : ox = -p := exactOrderOfX p ox oN (by omega) hx hN hDiff
     by_cases h : o1 ≤ o2
-    · rw [min_eq_left h] at hSum
+    · rw [Int.min_eq_left h] at hSum
       omega
     · have h' : o2 ≤ o1 := by omega
-      rw [min_eq_right h'] at hSum
+      rw [Int.min_eq_right h'] at hSum
       omega
 
 /-- Once even orders make the two ends unbranched, the six-fiber count
