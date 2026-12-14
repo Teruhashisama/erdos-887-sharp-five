@@ -1,6 +1,8 @@
 # Five divisors near the square root
 
-Assuming weak Bombieri–Lang, for every fixed C > 0, all sufficiently large n have at most **five** divisors in the open interval (√n, √n + C·n^(1/4)). The known infinite family with five upper divisors makes the bound sharp.
+For every fixed C > 0, all sufficiently large n have at most **five** divisors in the open interval (√n, √n + C·n^(1/4)). A known infinite family with five upper divisors makes the bound sharp.
+
+The arithmetic input is OpenAI’s [truncated Vojta theorem](https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L238-L249). We use only its rational-point case with empty boundary. No separate Bombieri–Lang assumption is needed. See the [independent upstream verification report](https://math.mit.edu/~drew/vojta/).
 
 [Read the proof](PROOF.md). The key step is the equality case of a ramification count: six square fibers would force four poles of the projection, but the two boundary points of the base support at most one pole each.
 
