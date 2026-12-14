@@ -1,8 +1,8 @@
-# Five divisors near the square root: a sharp conditional bound for Erdős #887
+# Five divisors near the square root: the sharp bound for Erdős #887
 
 **Teruhashisama, 14 December 2026**
 
-**Theorem.** Assume weak Bombieri–Lang for smooth, geometrically integral projective surfaces of general type over $\mathbb Q$: their rational points are not Zariski dense. For each fixed $C>0$, all sufficiently large positive integers $n$ have at most five divisors in $(\sqrt n,\sqrt n+C n^{1/4})$. This bound is sharp by the [existing formalized family with at least five divisors](https://github.com/mnn31/erdos-lean/blob/5cb725981b3ad137103ef908eb6ecff9e7ed9bdf/ErdosLean/Erdos887.lean#L538).
+**Theorem.** For each fixed $C>0$, all sufficiently large positive integers $n$ have at most five divisors in $(\sqrt n,\sqrt n+C n^{1/4})$. This bound is sharp by the [existing formalized family with at least five divisors](https://github.com/mnn31/erdos-lean/blob/5cb725981b3ad137103ef908eb6ecff9e7ed9bdf/ErdosLean/Erdos887.lean#L538).
 
 ## 1. Six divisors give a surface
 
@@ -26,7 +26,7 @@ Here $z,b_1,b_2$ are nonzero. Their minor in the $b_1,b_2$ columns is $4b_1b_2s_
 
 ## 2. From rational points to Laurent polynomials
 
-By weak Bombieri–Lang the rational points on $X$ lie in a proper closed subset. If our fixed tuple produced infinitely many $n$, infinitely many of the corresponding integer points in $z=1$ would lie on one curve in that subset. The curve can be taken geometrically integral and defined over $\mathbb Q$: otherwise its distinct conjugates would intersect it in only finitely many points.
+Apply [OpenAI’s truncated Vojta theorem](https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L238-L249) to $X$ with empty boundary, degree bound one, $A=K_X$ and $\epsilon=1/2$. The rational points outside the proper closed exceptional set have bounded $K_X$-height. Since $K_X$ is ample, Northcott’s theorem makes this set of points finite. Thus $X(\mathbb Q)$ lies in a proper closed subset. If our fixed tuple produced infinitely many $n$, infinitely many of the corresponding integer points in $z=1$ would lie on one curve in that subset. The curve can be taken geometrically integral and defined over $\mathbb Q$: otherwise its distinct conjugates would intersect it in only finitely many points.
 
 Outside its singular points, the integral points lift to rational points on the normalization and remain integral outside a fixed finite set of primes. Indeed, the normalization over the affine chart is finite, and its coordinates are integral over the original coordinate ring after inverting finitely many primes. By Siegel's theorem, the smooth projective normalization has genus zero and at most two points over $z=0$. Over $\mathbb C$ we may put those points in $\{0,\infty\}\subset\mathbb P^1_t$. The coordinates $b_i$, and hence $x,N$, are Laurent polynomials satisfying
 
@@ -69,6 +69,6 @@ The contradiction excludes infinitely many $n$ at any fixed tuple. There are onl
 
 ## Scope and credits
 
-Only rational-point nondensity for the surfaces in Section 1 is used. [OpenAI's 11 December 2026 Vojta preprint, Theorem A](https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L238-L249) also supplies this as an input: take the divisor empty, degree bound one, $A=K_X$, and $\epsilon=1/2$. Outside its proper exceptional set the ample height is bounded, giving finiteness there by Northcott. We do not verify that preprint or claim an effective threshold.
+The proof uses the publicly released truncated Vojta theorem for nondensity, without assuming a separate Bombieri–Lang conjecture. The [independent audit](https://math.mit.edu/~drew/vojta/) reports that the upstream solutions passed the kernel replays and statement comparisons. Its stricter `lake comparator` check rejected an auxiliary proof-term mismatch, not a change in the theorem statement. We do not give an effective threshold in $n$.
 
 The lower bound comes from m-czech's infinite family, credited in the [Formal Conjectures problem file](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/887.lean). The upper bound was developed with AI assistance. The [Lean check](Lean/Bookkeeping.lean) verifies the integer and order bookkeeping in Section 3, treating the geometric inequalities and valuation laws as inputs. It is not an end-to-end formalization. No priority claim is made.
